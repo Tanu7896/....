@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>System Security Breach</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: #050505;
+    font-family: "Segoe UI", Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+  }
+
+  .container {
+    background: #0f0f0f;
+    border: 2px solid #d10000;
+    width: 92%;
+    max-width: 460px;
+    padding: 24px;
+    box-shadow: 0 0 35px rgba(209,0,0,0.7);
+  }
+
+  h1 {
+    margin: 0 0 12px;
+    color: #ff2a2a;
+    font-size: 24px;
+  }
+
+  .critical {
+    color: #ff5a5a;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 15px;
+    line-height: 1.55;
+    margin: 8px 0;
+  }
+
+  .info {
+    background: #141414;
+    border-left: 4px solid #ff0000;
+    padding: 10px;
+    margin-top: 12px;
+    font-size: 14px;
+  }
+
+  .scan {
+    margin-top: 14px;
+    font-size: 14px;
+    color: #ffb000;
+  }
+
+  .progress {
+    background: #1a1a1a;
+    height: 12px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+
+  .bar {
+    height: 100%;
+    width: 0%;
+    background: red;
+    animation: load 10s linear infinite;
+  }
+
+  @keyframes load {
+    0% { width: 0%; }
+    100% { width: 100%; }
+  }
+
+  button {
+    margin-top: 18px;
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    background: #d10000;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #b00000;
+  }
+
+  footer {
+    margin-top: 12px;
+    font-size: 12px;
+    color: #777;
+    text-align: center;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>⚠ System Security Breach</h1>
+
+  <div class="critical">
+    High-risk malware activity detected
+  </div>
+
+  <p>
+    Unauthorized applications are actively running on this device.
+    Sensitive data including passwords, photos, and personal files
+    may be exposed.
+  </p>
+
+  <div class="info">
+    <b>Threat Details:</b><br>
+    • Trojan.Injector<br>
+    • Spyware.DataLeak<br>
+    • Unauthorized Remote Access
+  </div>
+
+  <div class="scan" id="scanText">
+    Initializing deep system scan...
+  </div>
+
+  <div class="progress">
+    <div class="bar"></div>
+  </div>
+
+  <button onclick="secureNow()">Secure Device Now</button>
+
+  <footer>
+    Security Service • Real-time Protection Enabled
+  </footer>
+</div>
+
+<script>
+  const scanMessages = [
+    "Initializing deep system scan...",
+    "Scanning system memory...",
+    "Analyzing installed applications...",
+    "Monitoring network traffic...",
+    "Detecting data exfiltration...",
+    "Threat level: CRITICAL",
+    "Immediate action required"
+  ];
+
+  let i = 0;
+  setInterval(() => {
+    document.getElementById("scanText").innerText = scanMessages[i];
+    i = (i + 1) % scanMessages.length;
+  }, 1400);
+
+  function secureNow() {
+    window.location.href = "#";
+  }
+</script>
+
+</body>
+</html>
